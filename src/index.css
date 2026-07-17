@@ -1,0 +1,16 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html, body, #root { height: 100%; }
+body { font-family: "Inter", sans-serif; }
+h1, h2, h3, .font-display { font-family: "Manrope", sans-serif; }
+
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-thumb { background: #94A3B8; border-radius: 999px; }
+.dark ::-webkit-scrollbar-thumb { background: #2A3A5C; }
+
+.compact .py-4 { padding-top: 0.5rem !important; padding-bottom: 0.5rem !important; }
+.compact .gap-4 { gap: 0.5rem !important; }
+
+#reportContainer iframe { border: 0; }
