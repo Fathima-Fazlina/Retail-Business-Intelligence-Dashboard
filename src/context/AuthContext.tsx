@@ -18,7 +18,12 @@ interface AuthContextValue {
 const AuthContext = createContext<AuthContextValue | undefined>(undefined);
 
 function isAuthorized(email: string): boolean {
-  return config.app.authorizedOwners.includes(email.trim().toLowerCase());
+  const owners = config.app.authorizedOwners;
+  // Empty list = no restriction configured, so allow everyone.
+  if (!owners || owners.length === 0) {
+    return true;
+  }
+  return owners.includes(email.trim().toLowerCase());
 }
 
 function toAppUser(email: string): AppUser {

@@ -18,9 +18,7 @@ export const config = {
     // Allow-list of emails permitted to sign in. Defaults to the GreenMart
     // owner account below; override/extend via VITE_AUTHORIZED_OWNERS
     // (comma-separated) in your .env file.
-    authorizedOwners: (
-      (import.meta.env.VITE_AUTHORIZED_OWNERS as string) || "fathimafazlina007@gmail.com"
-    )
+    authorizedOwners: (import.meta.env.VITE_AUTHORIZED_OWNERS as string || "")
       .split(",")
       .map((e) => e.trim().toLowerCase())
       .filter(Boolean)

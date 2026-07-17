@@ -1,10 +1,9 @@
-import { useState, type FormEvent } from "react";
+import { useState } from "react";
 import { useAuth } from "../context/AuthContext";
 
 export default function Login() {
   const { signIn, error, isInitializing } = useAuth();
   const [email, setEmail] = useState("");
-  const [submitting, setSubmitting] = useState(false);
 
   if (isInitializing) {
     return (
@@ -14,11 +13,9 @@ export default function Login() {
     );
   }
 
-  const handleSubmit = async (e: FormEvent) => {
+  const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    setSubmitting(true);
-    await signIn(email);
-    setSubmitting(false);
+    signIn(email.trim());
   };
 
   return (
@@ -33,32 +30,30 @@ export default function Login() {
         </div>
 
         <div className="bg-white border border-slate-200 rounded-2xl shadow-soft p-6">
-          <form onSubmit={handleSubmit} className="space-y-4">
-            <div>
-              <label htmlFor="email" className="block text-sm font-medium text-slate-700 mb-1.5">
-                Email address
-              </label>
-              <input
-                id="email"
-                type="email"
-                autoComplete="email"
-                required
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                placeholder="owner@greenmart.com"
-                className="w-full rounded-xl border border-slate-300 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent"
-              />
-            </div>
+          <form onSubmit={handleSubmit}>
+            <label className="block text-sm font-medium text-slate-700 mb-1.5">
+              Email address
+            </label>
+            <input
+              type="email"
+              required
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              placeholder="you@yourcompany.com"
+              className="w-full rounded-xl border border-primary/40 bg-primary/5 px-4 py-3 text-sm mb-4 focus:outline-none focus:ring-2 focus:ring-primary/40"
+            />
             <button
               type="submit"
-              disabled={submitting || !email}
-              className="w-full flex items-center justify-center gap-2 rounded-xl bg-primary hover:bg-primary-700 disabled:opacity-60 disabled:cursor-not-allowed text-white font-medium py-3 px-4 transition-colors"
+              className="w-full rounded-xl bg-primary hover:bg-primary-700 text-white font-medium py-3 px-4 transition-colors"
             >
-              {submitting ? "Signing in…" : "Sign in"}
+              Sign in
             </button>
           </form>
+
           {error && (
-            <p className="mt-4 text-sm text-red-600 bg-red-50 border border-red-100 rounded-lg p-3">{error}</p>
+            <p className="mt-4 text-sm text-red-600 bg-red-50 border border-red-100 rounded-lg p-3">
+              {error}
+            </p>
           )}
         </div>
 
